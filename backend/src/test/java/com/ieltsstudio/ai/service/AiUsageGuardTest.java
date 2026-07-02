@@ -290,7 +290,7 @@ class AiUsageGuardTest {
 
         IllegalStateException ex = assertThrows(IllegalStateException.class,
                 () -> guard.checkBeforeCall(USER_ID, AiFeature.AI_CHAT, AiKeyMode.BUILTIN, "DEEPSEEK"));
-        assertTrue(ex.getMessage().contains("credits"));
+        assertTrue(ex.getMessage().contains("额度已用完"));
 
         ArgumentCaptor<AiUsageRecord> recCaptor = ArgumentCaptor.forClass(AiUsageRecord.class);
         verify(recordMapper).insert(recCaptor.capture());

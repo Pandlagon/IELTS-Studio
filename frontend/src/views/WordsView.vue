@@ -526,7 +526,7 @@
     <div class="upload-tip">
       <el-alert type="info" :closable="false" show-icon>
         <template #title>
-          每次最多 <strong>30 个词汇</strong>，可直接输入单词，也可上传 PDF / Word 文件，AI 将自动生成词条（音标、词性、释义、例句）。
+          每次最多 <strong>50 个词汇</strong>，可直接输入单词或短语（如 a balanced diet），用逗号或换行分隔，也可上传 PDF / Word 文件，AI 将自动生成词条（音标、词性、释义、例句）。
         </template>
       </el-alert>
     </div>
@@ -534,9 +534,9 @@
       v-model="quickWordsText"
       type="textarea"
       :rows="5"
-      maxlength="500"
+      maxlength="2000"
       show-word-limit
-      placeholder="直接输入要添加的单词，支持空格、逗号或换行分隔，例如：&#10;innovation&#10;academic vocabulary&#10;environment, sustainable, policy"
+      placeholder="直接输入要添加的单词或短语，用逗号或换行分隔，例如：&#10;innovation&#10;a balanced diet, sustainable development&#10;environment, policy"
       class="quick-words-input"
     />
     <div class="upload-separator">
@@ -807,8 +807,8 @@ function onFileDrop(e) {
 async function doUpload() {
   const quickWords = parseQuickWords(quickWordsText.value)
   if (quickWords.length) {
-    if (quickWords.length > 30) {
-      ElMessage.warning('每次最多添加 30 个单词')
+    if (quickWords.length > 50) {
+      ElMessage.warning('每次最多添加 50 个词汇')
       return
     }
     quickAddingWords.value = true
@@ -874,15 +874,7 @@ function parseQuickWords(text) {
   return String(text || '')
     .split(/[\n,，；、]+/)
     .map(item => item.trim())
-    .flatMap(item => {
-      if (!item) return []
-      if (item.includes(' ')) {
-        const parts = item.split(/\s+/).map(v => v.trim()).filter(Boolean)
-        return parts.length > 1 && parts.every(v => /^[A-Za-z-]+$/.test(v)) ? parts : [item]
-      }
-      return [item]
-    })
-    .filter(Boolean)
+    .filter(item => item.length > 0)
 }
 
 // ── spell mode ───────────────────────────────────────────

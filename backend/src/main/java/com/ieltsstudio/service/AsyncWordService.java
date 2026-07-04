@@ -31,7 +31,7 @@ public class AsyncWordService {
     private final RedisOps redisOps;
     private final CacheManager cacheManager;
 
-    private static final int MAX_WORDS_PER_UPLOAD = 30;
+    private static final int MAX_WORDS_PER_UPLOAD = 50;
     private static final Duration INGEST_PROGRESS_TTL = Duration.ofMinutes(60);
 
     @Async("asyncParseExecutor")

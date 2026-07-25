@@ -1,4 +1,4 @@
-package com.ieltsstudio.ai.client;
+﻿package com.ieltsstudio.ai.client;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -66,7 +66,7 @@ class OpenAiCompatibleClientLocalServerTest {
                 .provider(provider)
                 .taskType(AiTaskType.TEXT)
                 .baseUrl(baseUrl)
-                .model("deepseek-chat")
+                .model("deepseek-v4-flash")
                 .apiKey(TEST_KEY)
                 .tokenField(tokenField)
                 .build();
@@ -132,12 +132,12 @@ class OpenAiCompatibleClientLocalServerTest {
         assertEquals("{\"ok\":true}", response.getContent());
         assertEquals(200, response.getStatusCode());
         assertEquals("DEEPSEEK", response.getProvider());
-        assertEquals("deepseek-chat", response.getModel());
+        assertEquals("deepseek-v4-flash", response.getModel());
 
         assertEquals("POST", capturedMethod.get());
         assertEquals("Bearer " + TEST_KEY, capturedAuth.get());
         String body = capturedBody.get();
-        assertTrue(body.contains("\"model\":\"deepseek-chat\""));
+        assertTrue(body.contains("\"model\":\"deepseek-v4-flash\""));
         assertTrue(body.contains("\"max_tokens\":123"));
         assertTrue(body.contains("\"temperature\":0.2"));
         assertTrue(body.contains("\"response_format\":{\"type\":\"json_object\"}"));

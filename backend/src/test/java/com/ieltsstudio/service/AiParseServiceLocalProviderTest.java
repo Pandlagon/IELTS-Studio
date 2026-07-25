@@ -1,4 +1,4 @@
-package com.ieltsstudio.service;
+﻿package com.ieltsstudio.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -109,7 +109,7 @@ class AiParseServiceLocalProviderTest {
                 .provider(AiProviderType.DEEPSEEK)
                 .taskType(AiTaskType.TEXT)
                 .baseUrl(baseUrl)
-                .model("deepseek-chat")
+                .model("deepseek-v4-flash")
                 .apiKey(TEST_KEY)
                 .tokenField("max_tokens")
                 .build();
@@ -131,7 +131,7 @@ class AiParseServiceLocalProviderTest {
         assertFalse(capturedBody.get().contains(TEST_KEY));
         assertFalse(capturedBody.get().contains("sk-"));
         assertFalse(capturedBody.get().contains("api.deepseek.com"));
-        assertTrue(capturedBody.get().contains("deepseek-chat"));
+        assertTrue(capturedBody.get().contains("deepseek-v4-flash"));
 
         // usage guard：成功路径
         verify(aiUsageGuard).checkBeforeCall(USER_ID, AiFeature.WRITING_GRADE, AiKeyMode.USER, "DEEPSEEK");

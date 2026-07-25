@@ -1,4 +1,4 @@
-package com.ieltsstudio.ai.model;
+﻿package com.ieltsstudio.ai.model;
 
 import com.ieltsstudio.ai.AiKeyMode;
 import com.ieltsstudio.ai.AiProviderType;
@@ -27,7 +27,7 @@ class AiCredentialsTest {
                 .provider(AiProviderType.DEEPSEEK)
                 .taskType(AiTaskType.TEXT)
                 .baseUrl("https://api.deepseek.com")
-                .model("deepseek-chat")
+                .model("deepseek-v4-flash")
                 .apiKey(apiKey)
                 .tokenField("max_tokens")
                 .build();
@@ -41,7 +41,7 @@ class AiCredentialsTest {
         assertFalse(s.contains("sk-test-secret-123456"), "toString must not contain full API key");
         assertFalse(s.contains("secret"), "toString must not contain key fragments");
         assertTrue(s.contains("DEEPSEEK"), "toString should contain non-sensitive provider info");
-        assertTrue(s.contains("deepseek-chat"), "toString should contain non-sensitive model info");
+        assertTrue(s.contains("deepseek-v4-flash"), "toString should contain non-sensitive model info");
     }
 
     @Test

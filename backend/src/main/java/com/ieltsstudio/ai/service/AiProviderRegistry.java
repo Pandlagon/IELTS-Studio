@@ -38,7 +38,7 @@ public class AiProviderRegistry {
                 .displayName("DeepSeek")
                 .taskType(AiTaskType.TEXT)
                 .defaultBaseUrl("https://api.deepseek.com")
-                .defaultModel("deepseek-chat")
+                .defaultModel("deepseek-v4-flash")
                 .tokenField("max_tokens")
                 .supportsVision(false)
                 .custom(false)

@@ -1,4 +1,4 @@
-package com.ieltsstudio.ai.service;
+﻿package com.ieltsstudio.ai.service;
 
 import com.ieltsstudio.ai.AiKeyMode;
 import com.ieltsstudio.ai.AiProviderType;
@@ -42,7 +42,7 @@ class AiSettingsServiceUserModeTest {
         props = new AiProviderProperties();
         props.getAi().getDeepseek().setApiKey("sk-deepseek-builtin");
         props.getAi().getDeepseek().setBaseUrl("https://api.deepseek.com");
-        props.getAi().getDeepseek().setModel("deepseek-chat");
+        props.getAi().getDeepseek().setModel("deepseek-v4-flash");
         props.getAi().getPrecise().setProvider("qwen");
         props.getQwen().setApiKey("sk-qwen-builtin");
         props.getQwen().setBaseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1");
@@ -83,7 +83,7 @@ class AiSettingsServiceUserModeTest {
         UserAiSettings s = userSettings();
         s.setTextProvider(AiProviderType.DEEPSEEK.name());
         s.setTextBaseUrl("https://api.deepseek.com");
-        s.setTextModel("deepseek-chat");
+        s.setTextModel("deepseek-v4-flash");
         s.setTextApiKeyEncrypted(crypto.encrypt(USER_KEY));
         when(mapper.selectOne(any())).thenReturn(s);
 
@@ -93,7 +93,7 @@ class AiSettingsServiceUserModeTest {
         assertEquals(AiProviderType.DEEPSEEK, creds.getProvider());
         assertEquals(AiTaskType.TEXT, creds.getTaskType());
         assertEquals("https://api.deepseek.com", creds.getBaseUrl());
-        assertEquals("deepseek-chat", creds.getModel());
+        assertEquals("deepseek-v4-flash", creds.getModel());
         assertEquals(USER_KEY, creds.getApiKey());
         assertEquals("max_tokens", creds.getTokenField());
         assertTrue(creds.hasApiKey());
@@ -126,7 +126,7 @@ class AiSettingsServiceUserModeTest {
         UserAiSettings s = userSettings();
         s.setTextProvider(AiProviderType.DEEPSEEK.name());
         s.setTextBaseUrl("https://api.deepseek.com");
-        s.setTextModel("deepseek-chat");
+        s.setTextModel("deepseek-v4-flash");
         s.setTextApiKeyEncrypted(null); // 缺失
         when(mapper.selectOne(any())).thenReturn(s);
 

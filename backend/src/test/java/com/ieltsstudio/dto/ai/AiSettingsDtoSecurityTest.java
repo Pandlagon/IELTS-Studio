@@ -1,4 +1,4 @@
-package com.ieltsstudio.dto.ai;
+﻿package com.ieltsstudio.dto.ai;
 
 import org.junit.jupiter.api.Test;
 
@@ -27,7 +27,7 @@ class AiSettingsDtoSecurityTest {
         AiProviderConfigRequest req = new AiProviderConfigRequest();
         req.setProvider("DEEPSEEK");
         req.setBaseUrl("https://api.deepseek.com");
-        req.setModel("deepseek-chat");
+        req.setModel("deepseek-v4-flash");
         req.setApiKey(TEXT_KEY);
 
         String s = req.toString();
@@ -38,7 +38,7 @@ class AiSettingsDtoSecurityTest {
         assertFalse(s.contains("test-secret"), "toString 不能包含 apiKey 敏感片段");
         // 可以包含非敏感字段（证明 toString 确实生成了内容）
         assertTrue(s.contains("DEEPSEEK"), "toString 应当包含 provider");
-        assertTrue(s.contains("deepseek-chat"), "toString 应当包含 model");
+        assertTrue(s.contains("deepseek-v4-flash"), "toString 应当包含 model");
     }
 
     // ─── 必须测试 2：AiSettingsUpdateRequest.toString() 不间接泄露嵌套 apiKey ─
@@ -48,7 +48,7 @@ class AiSettingsDtoSecurityTest {
         AiProviderConfigRequest text = new AiProviderConfigRequest();
         text.setProvider("DEEPSEEK");
         text.setBaseUrl("https://api.deepseek.com");
-        text.setModel("deepseek-chat");
+        text.setModel("deepseek-v4-flash");
         text.setApiKey(TEXT_KEY);
 
         AiProviderConfigRequest vision = new AiProviderConfigRequest();
@@ -81,7 +81,7 @@ class AiSettingsDtoSecurityTest {
         AiProviderConfigRequest req = new AiProviderConfigRequest();
         req.setProvider("DEEPSEEK");
         req.setBaseUrl("https://api.deepseek.com");
-        req.setModel("deepseek-chat");
+        req.setModel("deepseek-v4-flash");
         req.setApiKey(TEXT_KEY);
         req.setClearApiKey(false);
 
@@ -90,7 +90,7 @@ class AiSettingsDtoSecurityTest {
         // 排除 apiKey 后，provider / baseUrl / model / clearApiKey 仍应保留，便于调试
         assertTrue(s.contains("DEEPSEEK"), "toString 应保留 provider 用于调试");
         assertTrue(s.contains("https://api.deepseek.com"), "toString 应保留 baseUrl 用于调试");
-        assertTrue(s.contains("deepseek-chat"), "toString 应保留 model 用于调试");
+        assertTrue(s.contains("deepseek-v4-flash"), "toString 应保留 model 用于调试");
         assertTrue(s.contains("clearApiKey"), "toString 应保留 clearApiKey 用于调试");
         // 同时仍然不泄露 apiKey
         assertFalse(s.contains(TEXT_KEY));

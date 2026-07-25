@@ -1,4 +1,4 @@
-package com.ieltsstudio.service;
+﻿package com.ieltsstudio.service;
 
 import com.ieltsstudio.ai.AiProviderType;
 import com.ieltsstudio.ai.service.AiProviderRegistry;
@@ -58,7 +58,7 @@ class UserAiSettingsServiceTest {
         s.setKeyMode("BUILTIN");
         s.setTextProvider(AiProviderType.DEEPSEEK.name());
         s.setTextBaseUrl("https://api.deepseek.com");
-        s.setTextModel("deepseek-chat");
+        s.setTextModel("deepseek-v4-flash");
         s.setVisionProvider(AiProviderType.QWEN.name());
         s.setVisionBaseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1");
         s.setVisionModel("qwen3.6-plus");
@@ -99,7 +99,7 @@ class UserAiSettingsServiceTest {
         assertEquals("BUILTIN", inserted.getKeyMode());
         assertEquals(AiProviderType.DEEPSEEK.name(), inserted.getTextProvider());
         assertEquals("https://api.deepseek.com", inserted.getTextBaseUrl());
-        assertEquals("deepseek-chat", inserted.getTextModel());
+        assertEquals("deepseek-v4-flash", inserted.getTextModel());
         assertEquals(AiProviderType.QWEN.name(), inserted.getVisionProvider());
         assertEquals("qwen3.6-plus", inserted.getVisionModel());
         // 默认记录不含任何 API Key

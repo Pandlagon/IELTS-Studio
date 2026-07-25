@@ -298,7 +298,7 @@ class AiUsageGuardTest {
         assertEquals("REJECTED", rec.getStatus());
         assertEquals("DEEPSEEK", rec.getProvider(), "REJECTED record 必须写入 provider");
         assertEquals("BUILTIN", rec.getKeyMode());
-        assertEquals("WRITING_GRADE", rec.getFeature());
+        assertEquals("AI_CHAT", rec.getFeature());
         assertEquals("INSUFFICIENT_CREDITS", rec.getErrorMessage());
     }
 

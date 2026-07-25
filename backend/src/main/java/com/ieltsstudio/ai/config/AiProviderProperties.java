@@ -50,7 +50,7 @@ public class AiProviderProperties {
         /** DeepSeek API Key（敏感，不入日志） */
         private String apiKey;
         private String baseUrl = "https://api.deepseek.com";
-        private String model = "deepseek-chat";
+        private String model = "deepseek-v4-flash";
     }
 
     @Getter

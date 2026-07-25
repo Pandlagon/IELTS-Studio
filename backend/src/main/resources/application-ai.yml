@@ -12,7 +12,7 @@ ai:
   deepseek:
     api-key: ${DEEPSEEK_API_KEY:}   # ⚠️ BUILTIN 模式必填；USER 模式不需要
     base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
-    model: ${DEEPSEEK_MODEL:deepseek-chat}
+    model: ${DEEPSEEK_MODEL:deepseek-v4-flash}
     max-tokens: 16384
     text-max-chars: 30000   # 输入文本截断阈值，避免超出 Token 限制
 

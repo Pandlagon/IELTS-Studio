@@ -1,4 +1,4 @@
-package com.ieltsstudio.entity;
+﻿package com.ieltsstudio.entity;
 
 import org.junit.jupiter.api.Test;
 
@@ -29,7 +29,7 @@ class UserAiSettingsTest {
         s.setKeyMode("USER");
         s.setTextProvider("DEEPSEEK");
         s.setTextBaseUrl("https://api.deepseek.com");
-        s.setTextModel("deepseek-chat");
+        s.setTextModel("deepseek-v4-flash");
         s.setTextApiKeyEncrypted(SENSITIVE_CIPHERTEXT);
         s.setTextApiKeyMasked("sk-****3456");
         s.setVisionProvider("QWEN");
@@ -45,7 +45,7 @@ class UserAiSettingsTest {
         assertEquals("USER", s.getKeyMode());
         assertEquals("DEEPSEEK", s.getTextProvider());
         assertEquals("https://api.deepseek.com", s.getTextBaseUrl());
-        assertEquals("deepseek-chat", s.getTextModel());
+        assertEquals("deepseek-v4-flash", s.getTextModel());
         assertEquals(SENSITIVE_CIPHERTEXT, s.getTextApiKeyEncrypted());
         assertEquals("sk-****3456", s.getTextApiKeyMasked());
         assertEquals("QWEN", s.getVisionProvider());

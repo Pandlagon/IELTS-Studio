@@ -1,4 +1,4 @@
-package com.ieltsstudio.ai.service;
+﻿package com.ieltsstudio.ai.service;
 
 import com.ieltsstudio.ai.AiKeyMode;
 import com.ieltsstudio.ai.AiProviderType;
@@ -33,7 +33,7 @@ class AiSettingsServiceTest {
         props = new AiProviderProperties();
         props.getAi().getDeepseek().setApiKey("sk-deepseek-test");
         props.getAi().getDeepseek().setBaseUrl("https://api.deepseek.com");
-        props.getAi().getDeepseek().setModel("deepseek-chat");
+        props.getAi().getDeepseek().setModel("deepseek-v4-flash");
 
         props.getAi().getPrecise().setProvider("qwen");
 
@@ -61,7 +61,7 @@ class AiSettingsServiceTest {
         assertEquals(AiKeyMode.BUILTIN, creds.getKeyMode());
         assertEquals(AiProviderType.DEEPSEEK, creds.getProvider());
         assertEquals(AiTaskType.TEXT, creds.getTaskType());
-        assertEquals("deepseek-chat", creds.getModel());
+        assertEquals("deepseek-v4-flash", creds.getModel());
         assertEquals("https://api.deepseek.com", creds.getBaseUrl());
         assertEquals("max_tokens", creds.getTokenField());
         assertTrue(creds.hasApiKey());

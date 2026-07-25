@@ -1,4 +1,4 @@
-package com.ieltsstudio.service;
+﻿package com.ieltsstudio.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ieltsstudio.ai.AiFeature;
@@ -63,7 +63,7 @@ class AiParseServiceWordGenerationProviderTest {
                 .provider(AiProviderType.DEEPSEEK)
                 .taskType(AiTaskType.TEXT)
                 .baseUrl("https://api.deepseek.com")
-                .model("deepseek-chat")
+                .model("deepseek-v4-flash")
                 .apiKey(USER_KEY)
                 .tokenField("max_tokens")
                 .build();
@@ -75,7 +75,7 @@ class AiParseServiceWordGenerationProviderTest {
                 .provider(AiProviderType.DEEPSEEK)
                 .taskType(AiTaskType.TEXT)
                 .baseUrl("https://api.deepseek.com")
-                .model("deepseek-chat")
+                .model("deepseek-v4-flash")
                 .apiKey("sk-builtin-test")
                 .tokenField("max_tokens")
                 .build();
@@ -85,7 +85,7 @@ class AiParseServiceWordGenerationProviderTest {
         return AiChatResponse.builder()
                 .content(content)
                 .provider("DEEPSEEK")
-                .model("deepseek-chat")
+                .model("deepseek-v4-flash")
                 .statusCode(200)
                 .build();
     }

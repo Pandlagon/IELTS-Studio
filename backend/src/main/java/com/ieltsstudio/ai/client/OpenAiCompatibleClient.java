@@ -156,6 +156,12 @@ public class OpenAiCompatibleClient {
             body.put("response_format", Map.of("type", "json_object"));
         }
 
+        // DeepSeek V4 模型默认开启思考模式，禁用以避免推理 token 消耗
+        String model = credentials.getModel();
+        if (model != null && model.contains("deepseek")) {
+            body.put("thinking", Map.of("type", "disabled"));
+        }
+
         // messages：role + content（content 可为 String 或 List/Map）
         List<AiChatMessage> messages = request.getMessages();
         if (messages != null && !messages.isEmpty()) {
